@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8090:8090"
+    volumes:
+      - .:/app
+      - ./processed_output:/app/processed_output
+    environment:
+      - FLASK_ENV=development
+      - PORT=8090
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8090/api/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

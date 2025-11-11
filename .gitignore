@@ -1,0 +1,6 @@
+output/
+venv/
+*_output/
+*.pdf
+*.zip
+__pycache__
